@@ -14,8 +14,8 @@ button{font:inherit;font-weight:800;cursor:pointer;border:0}button:focus-visible
 <header><div class="meter">פער <b id="gap">36 מ׳</b><div class="track"><div class="fill" id="fill"></div></div></div><button id="pause" disabled aria-label="השהיה">Ⅱ</button></header>
 <div id="notice" role="status"></div>
 <section class="overlay" id="overlay"><div class="card">
-<div class="line">מרדף ברציף</div><h1 id="title">מרדף ברציף</h1>
-<p class="goal" id="goal">עזרו לחייל לתפוס את העריק</p>
+<div class="line">תפוס ת'עריק</div><h1 id="title">תפוס ת'עריק</h1>
+<p class="goal" id="goal">עזרו לחייל לתפוס ת'עריק</p>
 <p class="help" id="help">אתם משחקים בתור שוטר צבאי. עקבו אחרי החרדי שבורח ואספו סימוני ברק כדי לסגור את הפער.<br>ימינה ושמאלה למעבר מסילה, למעלה לקפיצה ולמטה להחלקה. בטלפון מחליקים על המסך.</p>
 <button class="primary" id="start">התחילו במרדף</button><small class="best" id="best"></small></div></section>
 </main>
@@ -104,7 +104,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='playing')h
 let touch=null;canvas.onpointerdown=e=>{if(mode==='playing'){canvas.setPointerCapture(e.pointerId);touch=[e.clientX,e.clientY,e.pointerId]}};canvas.onpointermove=e=>{if(!touch||e.pointerId!==touch[2])return;const dx=e.clientX-touch[0],dy=e.clientY-touch[1];if(Math.max(Math.abs(dx),Math.abs(dy))<16)return;action(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy<0?'up':'down'));touch=null};canvas.onpointerup=canvas.onpointercancel=()=>{touch=null};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hold()});window.addEventListener('blur',hold);
 function frame(now){let dt=Math.min(.06,Math.max(0,(now-last)/1000));last=now;if(mode==='playing'){clock+=dt;step(dt)}else if(mode==='intro')clock+=dt*.45;draw();requestAnimationFrame(frame)}
-items=[{l:-1,z:13,type:'train'},{l:1,z:23,type:'gate'},{l:0,z:34,type:'bolt'}];hud();show('intro','מרדף ברציף','עזרו לחייל לתפוס את העריק',originalHelp,'התחילו במרדף');requestAnimationFrame(frame);
+items=[{l:-1,z:13,type:'train'},{l:1,z:23,type:'gate'},{l:0,z:34,type:'bolt'}];hud();show('intro',"תפוס ת'עריק","עזרו לחייל לתפוס ת'עריק",originalHelp,'התחילו במרדף');requestAnimationFrame(frame);
 })();
 </script>
 </html>
